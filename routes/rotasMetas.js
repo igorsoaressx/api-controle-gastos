@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const { getMetas, addMeta, updateMeta, deleteMeta, getMetaPorId } = require('../controllers/metaController');
-const { verificaJWT } = require('../usecases/security');
+const { verificaJWT, verificaAdmin } = require('../usecases/security');
 
 const rotasMetas = new Router();
 
@@ -13,6 +13,6 @@ rotasMetas.route('/meta')
 
 rotasMetas.route('/meta/:id')
    .get(getMetaPorId)
-   .delete(deleteMeta);
+   .delete(verificaAdmin, deleteMeta); 
 
 module.exports = { rotasMetas };

@@ -8,7 +8,6 @@ const { rotasAuth } = require('./rotasAuth');
 const rotas = new Router();
 
 rotas.use(rotasAuth);
-
 rotas.use(rotasCategorias);
 rotas.use(rotasTransacoes);
 rotas.use(rotasMetas);

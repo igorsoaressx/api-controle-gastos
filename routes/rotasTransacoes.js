@@ -1,9 +1,8 @@
 const { Router } = require('express');
 const { getTransacoes, addTransacao, updateTransacao, deleteTransacao, getTransacaoPorId } = require('../controllers/transacaoController');
-const { verificaJWT } = require('../usecases/security');
+const { verificaJWT, verificaAdmin } = require('../usecases/security');
 
 const rotasTransacoes = new Router();
-
 
 rotasTransacoes.use(verificaJWT);
 
@@ -14,6 +13,6 @@ rotasTransacoes.route('/transacao')
 
 rotasTransacoes.route('/transacao/:id')
    .get(getTransacaoPorId)
-   .delete(deleteTransacao);
+   .delete(verificaAdmin, deleteTransacao); 
 
 module.exports = { rotasTransacoes };
