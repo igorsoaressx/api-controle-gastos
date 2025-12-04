@@ -6,7 +6,7 @@ const { Pool } = require('pg');
 const isProduction = process.env.NODE_ENV === 'production';
 
 // URL Do pgadmin
-const connectionString = 'postgresql://user_gastos:b44OrBJ2G5Gcm6bjotjVyY0VN68ZCJHA@dpg-d3tcjj75r7bs73en0mf0-a.oregon-postgres.render.com/db_gasto';
+const connectionString = 'postgresql://user_gastos:oE8Af3wxT05sUVIyOnnSmT5WZI0FrYhD@dpg-d4obf8npm1nc73e36ve0-a.oregon-postgres.render.com/db_gastos_wtnc';
 
 let pool;
 

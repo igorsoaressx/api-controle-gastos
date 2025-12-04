@@ -1,7 +1,10 @@
 const { Router } = require('express');
 const { getMetas, addMeta, updateMeta, deleteMeta, getMetaPorId } = require('../controllers/metaController');
+const { verificaJWT } = require('../usecases/security');
 
 const rotasMetas = new Router();
+
+rotasMetas.use(verificaJWT);
 
 rotasMetas.route('/meta')
    .get(getMetas)
